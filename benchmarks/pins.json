@@ -1,0 +1,9 @@
+{
+  "quixbugs": {
+    "path": "benchmarks/quixbugs",
+    "url": "https://github.com/jkoppel/QuixBugs",
+    "commit": "4257f44b0ff1181dedaedee6a447e133219fcebf",
+    "commit_date": "2022-08-29",
+    "license": "MIT"
+  }
+}

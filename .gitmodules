@@ -1,0 +1,3 @@
+[submodule "benchmarks/quixbugs"]
+	path = benchmarks/quixbugs
+	url = https://github.com/jkoppel/QuixBugs

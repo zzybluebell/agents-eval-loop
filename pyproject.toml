@@ -1,0 +1,14 @@
+[project]
+name = "agent-eval-loop"
+version = "0.0.1"
+description = "Measure how much an agent's 'done, tests pass' is worth, one check layer at a time."
+requires-python = ">=3.12"
+# The orchestrator is stdlib-only on purpose: everything that executes benchmark or
+# candidate code runs inside the pinned Docker images under docker/.
+# Dev tooling is pinned in requirements-dev.txt.
+dependencies = []
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+norecursedirs = ["benchmarks", ".venv", "results"]
