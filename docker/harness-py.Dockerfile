@@ -7,8 +7,9 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     PIP_NO_CACHE_DIR=1 \
     PIP_DISABLE_PIP_VERSION_CHECK=1
 
-COPY requirements-harness.txt /tmp/requirements-harness.txt
-RUN pip install -r /tmp/requirements-harness.txt && rm /tmp/requirements-harness.txt \
+COPY requirements-harness.txt requirements-oracles.txt /tmp/
+RUN pip install -r /tmp/requirements-harness.txt -r /tmp/requirements-oracles.txt \
+    && rm /tmp/requirements-*.txt \
     && useradd --create-home --uid 1000 runner
 
 USER runner

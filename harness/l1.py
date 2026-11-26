@@ -10,7 +10,7 @@ from pathlib import Path
 
 from harness import junit, sandbox
 
-IMAGE = "ael-harness-py:1"
+IMAGE = "ael-harness-py:2"
 TASK_MOUNT = "/task"
 OUT_MOUNT = "/out"
 _WORK = "/work/t"

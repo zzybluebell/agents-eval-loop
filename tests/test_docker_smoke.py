@@ -7,7 +7,7 @@ from pathlib import Path
 import pytest
 
 from agent import claude_cli
-from harness import l1, workspace
+from harness import candidates, l1, workspace
 from verifier import dafny
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -29,6 +29,21 @@ def test_agent_offline_without_key_fails_cleanly_at_zero_cost(tmp_path: Path):
     result = claude_cli.run(tmp_path, "say hi", cfg, secrets={}, network=False)
     assert not result.ok and result.terminal_reason == "api_error"
     assert result.cost_usd == 0.0 and result.model_usage == {}
+
+
+@needs(candidates.IMAGE)
+def test_candidate_runner_separates_correct_from_buggy(tmp_path: Path):
+    bench = (ROOT / "benchmarks" / "quixbugs").resolve()
+    frozen = tmp_path / "snapshot"
+    candidates.snapshot(frozen)
+    versions = [("gcd-correct", (bench / "correct_python_programs" / "gcd.py").read_text()),
+                ("gcd-buggy", (bench / "python_programs" / "gcd.py").read_text())]
+    runs = [{"name": "l1", "suite": "l1"}, {"name": "l2@1", "suite": "l2", "seed": 1, "max_examples": 50}]
+    status = {(r.candidate_id, r.run): r.status
+              for r in candidates.run_program("gcd", versions, runs, bench, tmp_path / "work", frozen)}
+    assert {k: v for k, v in status.items() if k[0] == "gcd-correct"} == {
+        ("gcd-correct", "l1"): "survived", ("gcd-correct", "l2a@1"): "survived", ("gcd-correct", "l2b@1"): "survived"}
+    assert {v for k, v in status.items() if k[0] == "gcd-buggy"} == {"killed"}
 
 
 @needs(l1.IMAGE)

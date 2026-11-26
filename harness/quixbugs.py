@@ -6,6 +6,7 @@ Python tests need into a fresh tmpfs workspace, so nothing is ever written back.
 
 from __future__ import annotations
 
+import json
 from pathlib import Path
 
 VARIANTS = ("buggy", "correct")
@@ -40,3 +41,12 @@ def sandbox_command(program: str, variant: str, timeout_s: float, junit_name: st
     sources = " ".join(f"{BENCH_MOUNT}/{name}" for name in _NEEDED)
     script = f'mkdir {WORKSPACE} && cp -r {sources} {WORKSPACE}/ && cd {WORKSPACE} && exec python -m pytest "$@"'
     return ["sh", "-c", script, "sh", *pytest_args]
+
+
+def e1_programs(project_root: Path) -> tuple[list[str], dict[str, str]]:
+    """Programs with an L2 oracle, minus those whose reference fails its own docstring
+    (benchmarks/derived/reference_issues.json); returns (eligible, {excluded: reason})."""
+    with_oracle = sorted(p.stem for p in (project_root / "oracles" / "programs").glob("*.py"))
+    issues = json.loads((project_root / "benchmarks" / "derived" / "reference_issues.json").read_text())
+    excluded = {p: v["issue"] for p, v in issues["programs"].items() if v["exclude_from_e1"]}
+    return [p for p in with_oracle if p not in excluded], excluded

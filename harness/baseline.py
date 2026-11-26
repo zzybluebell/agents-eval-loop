@@ -18,7 +18,7 @@ from pathlib import Path
 from harness import integrity, junit, quixbugs, sandbox
 from harness.runlog import RunLog, new_run_id, versions
 
-IMAGE = "ael-harness-py:1"
+IMAGE = "ael-harness-py:2"
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 RESULTS = PROJECT_ROOT / "results" / "quixbugs_baseline"
 

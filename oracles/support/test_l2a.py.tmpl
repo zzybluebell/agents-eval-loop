@@ -1,0 +1,15 @@
+"""Generated L2a property test for ${p}: properties from the docstring, no reference code."""
+
+from hypothesis import given
+
+import oracle_${p} as oracle
+from ael_call import call, hypothesis_settings
+from python_programs.${p} import ${p} as candidate
+
+
+@hypothesis_settings()
+@given(oracle.ARGS)
+def test_properties(args):
+    status, out = call(candidate, args)
+    assert status == "ok", f"candidate {status}: {out}"
+    oracle.check(args, out)

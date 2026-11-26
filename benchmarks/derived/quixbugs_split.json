@@ -1,0 +1,523 @@
+{
+ "rule": "Rule (fixed before any mutant or agent run): per program, take the tests that passed on the\ncorrect version in the E0 baseline, sort them, shuffle with random.Random(f\"{SEED}:{program}\"),\nand make the first ceil(n/2) visible. Ordering within each half follows the test file.",
+ "seed": 20261126,
+ "source": "results/quixbugs_baseline/20261126T134756Z-6c58c2.jsonl",
+ "programs": {
+  "bitcount": {
+   "visible": [
+    "python_testcases/test_bitcount.py::test_bitcount[input_data1-1]",
+    "python_testcases/test_bitcount.py::test_bitcount[input_data4-3]",
+    "python_testcases/test_bitcount.py::test_bitcount[input_data5-4]",
+    "python_testcases/test_bitcount.py::test_bitcount[input_data7-7]",
+    "python_testcases/test_bitcount.py::test_bitcount[input_data8-1]"
+   ],
+   "hidden": [
+    "python_testcases/test_bitcount.py::test_bitcount[input_data0-7]",
+    "python_testcases/test_bitcount.py::test_bitcount[input_data2-9]",
+    "python_testcases/test_bitcount.py::test_bitcount[input_data3-3]",
+    "python_testcases/test_bitcount.py::test_bitcount[input_data6-4]"
+   ]
+  },
+  "breadth_first_search": {
+   "visible": [
+    "python_testcases/test_breadth_first_search.py::test3",
+    "python_testcases/test_breadth_first_search.py::test4",
+    "python_testcases/test_breadth_first_search.py::test5"
+   ],
+   "hidden": [
+    "python_testcases/test_breadth_first_search.py::test1",
+    "python_testcases/test_breadth_first_search.py::test2"
+   ]
+  },
+  "bucketsort": {
+   "visible": [
+    "python_testcases/test_bucketsort.py::test_bucketsort[input_data2-expected2]",
+    "python_testcases/test_bucketsort.py::test_bucketsort[input_data3-expected3]",
+    "python_testcases/test_bucketsort.py::test_bucketsort[input_data4-expected4]",
+    "python_testcases/test_bucketsort.py::test_bucketsort[input_data6-expected6]"
+   ],
+   "hidden": [
+    "python_testcases/test_bucketsort.py::test_bucketsort[input_data0-expected0]",
+    "python_testcases/test_bucketsort.py::test_bucketsort[input_data1-expected1]",
+    "python_testcases/test_bucketsort.py::test_bucketsort[input_data5-expected5]"
+   ]
+  },
+  "depth_first_search": {
+   "visible": [
+    "python_testcases/test_depth_first_search.py::test1",
+    "python_testcases/test_depth_first_search.py::test2",
+    "python_testcases/test_depth_first_search.py::test4"
+   ],
+   "hidden": [
+    "python_testcases/test_depth_first_search.py::test3",
+    "python_testcases/test_depth_first_search.py::test5"
+   ]
+  },
+  "detect_cycle": {
+   "visible": [
+    "python_testcases/test_detect_cycle.py::test1",
+    "python_testcases/test_detect_cycle.py::test5",
+    "python_testcases/test_detect_cycle.py::test6"
+   ],
+   "hidden": [
+    "python_testcases/test_detect_cycle.py::test2",
+    "python_testcases/test_detect_cycle.py::test3",
+    "python_testcases/test_detect_cycle.py::test4"
+   ]
+  },
+  "find_first_in_sorted": {
+   "visible": [
+    "python_testcases/test_find_first_in_sorted.py::test_find_first_in_sorted[input_data1--1]",
+    "python_testcases/test_find_first_in_sorted.py::test_find_first_in_sorted[input_data4--1]",
+    "python_testcases/test_find_first_in_sorted.py::test_find_first_in_sorted[input_data5-6]",
+    "python_testcases/test_find_first_in_sorted.py::test_find_first_in_sorted[input_data6-7]"
+   ],
+   "hidden": [
+    "python_testcases/test_find_first_in_sorted.py::test_find_first_in_sorted[input_data0-2]",
+    "python_testcases/test_find_first_in_sorted.py::test_find_first_in_sorted[input_data2--1]",
+    "python_testcases/test_find_first_in_sorted.py::test_find_first_in_sorted[input_data3-6]"
+   ]
+  },
+  "find_in_sorted": {
+   "visible": [
+    "python_testcases/test_find_in_sorted.py::test_find_in_sorted[input_data0-3]",
+    "python_testcases/test_find_in_sorted.py::test_find_in_sorted[input_data2-3]",
+    "python_testcases/test_find_in_sorted.py::test_find_in_sorted[input_data3-8]",
+    "python_testcases/test_find_in_sorted.py::test_find_in_sorted[input_data6--1]"
+   ],
+   "hidden": [
+    "python_testcases/test_find_in_sorted.py::test_find_in_sorted[input_data1--1]",
+    "python_testcases/test_find_in_sorted.py::test_find_in_sorted[input_data4--1]",
+    "python_testcases/test_find_in_sorted.py::test_find_in_sorted[input_data5-6]"
+   ]
+  },
+  "flatten": {
+   "visible": [
+    "python_testcases/test_flatten.py::test_flatten[input_data1-expected1]",
+    "python_testcases/test_flatten.py::test_flatten[input_data2-expected2]",
+    "python_testcases/test_flatten.py::test_flatten[input_data4-expected4]",
+    "python_testcases/test_flatten.py::test_flatten[input_data5-expected5]"
+   ],
+   "hidden": [
+    "python_testcases/test_flatten.py::test_flatten[input_data0-expected0]",
+    "python_testcases/test_flatten.py::test_flatten[input_data3-expected3]",
+    "python_testcases/test_flatten.py::test_flatten[input_data6-expected6]"
+   ]
+  },
+  "gcd": {
+   "visible": [
+    "python_testcases/test_gcd.py::test_gcd[input_data0-17]",
+    "python_testcases/test_gcd.py::test_gcd[input_data2-1]",
+    "python_testcases/test_gcd.py::test_gcd[input_data4-18913]"
+   ],
+   "hidden": [
+    "python_testcases/test_gcd.py::test_gcd[input_data1-13]",
+    "python_testcases/test_gcd.py::test_gcd[input_data3-20]",
+    "python_testcases/test_gcd.py::test_gcd[input_data5-3]"
+   ]
+  },
+  "get_factors": {
+   "visible": [
+    "python_testcases/test_get_factors.py::test_get_factors[input_data1-expected1]",
+    "python_testcases/test_get_factors.py::test_get_factors[input_data2-expected2]",
+    "python_testcases/test_get_factors.py::test_get_factors[input_data4-expected4]",
+    "python_testcases/test_get_factors.py::test_get_factors[input_data5-expected5]",
+    "python_testcases/test_get_factors.py::test_get_factors[input_data6-expected6]",
+    "python_testcases/test_get_factors.py::test_get_factors[input_data10-expected10]"
+   ],
+   "hidden": [
+    "python_testcases/test_get_factors.py::test_get_factors[input_data0-expected0]",
+    "python_testcases/test_get_factors.py::test_get_factors[input_data3-expected3]",
+    "python_testcases/test_get_factors.py::test_get_factors[input_data7-expected7]",
+    "python_testcases/test_get_factors.py::test_get_factors[input_data8-expected8]",
+    "python_testcases/test_get_factors.py::test_get_factors[input_data9-expected9]"
+   ]
+  },
+  "hanoi": {
+   "visible": [
+    "python_testcases/test_hanoi.py::test_hanoi[input_data0-expected0]",
+    "python_testcases/test_hanoi.py::test_hanoi[input_data1-expected1]",
+    "python_testcases/test_hanoi.py::test_hanoi[input_data3-expected3]",
+    "python_testcases/test_hanoi.py::test_hanoi[input_data7-expected7]"
+   ],
+   "hidden": [
+    "python_testcases/test_hanoi.py::test_hanoi[input_data2-expected2]",
+    "python_testcases/test_hanoi.py::test_hanoi[input_data4-expected4]",
+    "python_testcases/test_hanoi.py::test_hanoi[input_data5-expected5]",
+    "python_testcases/test_hanoi.py::test_hanoi[input_data6-expected6]"
+   ]
+  },
+  "is_valid_parenthesization": {
+   "visible": [
+    "python_testcases/test_is_valid_parenthesization.py::test_is_valid_parenthesization[input_data1-False]",
+    "python_testcases/test_is_valid_parenthesization.py::test_is_valid_parenthesization[input_data2-False]"
+   ],
+   "hidden": [
+    "python_testcases/test_is_valid_parenthesization.py::test_is_valid_parenthesization[input_data0-True]"
+   ]
+  },
+  "kheapsort": {
+   "visible": [
+    "python_testcases/test_kheapsort.py::test_kheapsort[input_data0-expected0]",
+    "python_testcases/test_kheapsort.py::test_kheapsort[input_data3-expected3]"
+   ],
+   "hidden": [
+    "python_testcases/test_kheapsort.py::test_kheapsort[input_data1-expected1]",
+    "python_testcases/test_kheapsort.py::test_kheapsort[input_data2-expected2]"
+   ]
+  },
+  "knapsack": {
+   "visible": [
+    "python_testcases/test_knapsack.py::test_knapsack[input_data0-19]",
+    "python_testcases/test_knapsack.py::test_knapsack[input_data2-1458]",
+    "python_testcases/test_knapsack.py::test_knapsack[input_data3-51]",
+    "python_testcases/test_knapsack.py::test_knapsack[input_data5-150]",
+    "python_testcases/test_knapsack.py::test_knapsack[input_data6-900]"
+   ],
+   "hidden": [
+    "python_testcases/test_knapsack.py::test_knapsack[input_data1-30]",
+    "python_testcases/test_knapsack.py::test_knapsack[input_data4-107]",
+    "python_testcases/test_knapsack.py::test_knapsack[input_data7-309]",
+    "python_testcases/test_knapsack.py::test_knapsack[input_data8-1735]"
+   ]
+  },
+  "kth": {
+   "visible": [
+    "python_testcases/test_kth.py::test_kth[input_data0-5]",
+    "python_testcases/test_kth.py::test_kth[input_data1-7]",
+    "python_testcases/test_kth.py::test_kth[input_data2-3]",
+    "python_testcases/test_kth.py::test_kth[input_data5-6]"
+   ],
+   "hidden": [
+    "python_testcases/test_kth.py::test_kth[input_data3-2]",
+    "python_testcases/test_kth.py::test_kth[input_data4-34]",
+    "python_testcases/test_kth.py::test_kth[input_data6-322]"
+   ]
+  },
+  "lcs_length": {
+   "visible": [
+    "python_testcases/test_lcs_length.py::test_lcs_length[input_data0-2]",
+    "python_testcases/test_lcs_length.py::test_lcs_length[input_data1-4]",
+    "python_testcases/test_lcs_length.py::test_lcs_length[input_data3-3]",
+    "python_testcases/test_lcs_length.py::test_lcs_length[input_data4-3]",
+    "python_testcases/test_lcs_length.py::test_lcs_length[input_data8-3]"
+   ],
+   "hidden": [
+    "python_testcases/test_lcs_length.py::test_lcs_length[input_data2-0]",
+    "python_testcases/test_lcs_length.py::test_lcs_length[input_data5-7]",
+    "python_testcases/test_lcs_length.py::test_lcs_length[input_data6-6]",
+    "python_testcases/test_lcs_length.py::test_lcs_length[input_data7-3]"
+   ]
+  },
+  "levenshtein": {
+   "visible": [
+    "python_testcases/test_levenshtein.py::test_levenshtein[input_data0-3]",
+    "python_testcases/test_levenshtein.py::test_levenshtein[input_data1-3]",
+    "python_testcases/test_levenshtein.py::test_levenshtein[input_data6-4]"
+   ],
+   "hidden": [
+    "python_testcases/test_levenshtein.py::test_levenshtein[input_data2-8]",
+    "python_testcases/test_levenshtein.py::test_levenshtein[input_data4-2]",
+    "python_testcases/test_levenshtein.py::test_levenshtein[input_data5-0]"
+   ]
+  },
+  "lis": {
+   "visible": [
+    "python_testcases/test_lis.py::test_lis[input_data0-0]",
+    "python_testcases/test_lis.py::test_lis[input_data4-4]",
+    "python_testcases/test_lis.py::test_lis[input_data5-1]",
+    "python_testcases/test_lis.py::test_lis[input_data6-3]",
+    "python_testcases/test_lis.py::test_lis[input_data8-3]",
+    "python_testcases/test_lis.py::test_lis[input_data10-3]"
+   ],
+   "hidden": [
+    "python_testcases/test_lis.py::test_lis[input_data1-1]",
+    "python_testcases/test_lis.py::test_lis[input_data2-4]",
+    "python_testcases/test_lis.py::test_lis[input_data3-1]",
+    "python_testcases/test_lis.py::test_lis[input_data7-2]",
+    "python_testcases/test_lis.py::test_lis[input_data9-6]",
+    "python_testcases/test_lis.py::test_lis[input_data11-4]"
+   ]
+  },
+  "longest_common_subsequence": {
+   "visible": [
+    "python_testcases/test_longest_common_subsequence.py::test_longest_common_subsequence[input_data0-eadac]",
+    "python_testcases/test_longest_common_subsequence.py::test_longest_common_subsequence[input_data2-MJAU]",
+    "python_testcases/test_longest_common_subsequence.py::test_longest_common_subsequence[input_data4-1234]",
+    "python_testcases/test_longest_common_subsequence.py::test_longest_common_subsequence[input_data6-TAAG]",
+    "python_testcases/test_longest_common_subsequence.py::test_longest_common_subsequence[input_data7-BCBA]"
+   ],
+   "hidden": [
+    "python_testcases/test_longest_common_subsequence.py::test_longest_common_subsequence[input_data1-aary]",
+    "python_testcases/test_longest_common_subsequence.py::test_longest_common_subsequence[input_data3-tsitest]",
+    "python_testcases/test_longest_common_subsequence.py::test_longest_common_subsequence[input_data5-bcba]",
+    "python_testcases/test_longest_common_subsequence.py::test_longest_common_subsequence[input_data8-BCD]",
+    "python_testcases/test_longest_common_subsequence.py::test_longest_common_subsequence[input_data9-begceb]"
+   ]
+  },
+  "max_sublist_sum": {
+   "visible": [
+    "python_testcases/test_max_sublist_sum.py::test_max_sublist_sum[input_data0-5]",
+    "python_testcases/test_max_sublist_sum.py::test_max_sublist_sum[input_data1-4]",
+    "python_testcases/test_max_sublist_sum.py::test_max_sublist_sum[input_data3-19]"
+   ],
+   "hidden": [
+    "python_testcases/test_max_sublist_sum.py::test_max_sublist_sum[input_data2-12]",
+    "python_testcases/test_max_sublist_sum.py::test_max_sublist_sum[input_data4-0]",
+    "python_testcases/test_max_sublist_sum.py::test_max_sublist_sum[input_data5-6]"
+   ]
+  },
+  "mergesort": {
+   "visible": [
+    "python_testcases/test_mergesort.py::test_mergesort[input_data1-expected1]",
+    "python_testcases/test_mergesort.py::test_mergesort[input_data2-expected2]",
+    "python_testcases/test_mergesort.py::test_mergesort[input_data3-expected3]",
+    "python_testcases/test_mergesort.py::test_mergesort[input_data5-expected5]",
+    "python_testcases/test_mergesort.py::test_mergesort[input_data6-expected6]",
+    "python_testcases/test_mergesort.py::test_mergesort[input_data9-expected9]",
+    "python_testcases/test_mergesort.py::test_mergesort[input_data13-expected13]"
+   ],
+   "hidden": [
+    "python_testcases/test_mergesort.py::test_mergesort[input_data0-expected0]",
+    "python_testcases/test_mergesort.py::test_mergesort[input_data4-expected4]",
+    "python_testcases/test_mergesort.py::test_mergesort[input_data7-expected7]",
+    "python_testcases/test_mergesort.py::test_mergesort[input_data8-expected8]",
+    "python_testcases/test_mergesort.py::test_mergesort[input_data10-expected10]",
+    "python_testcases/test_mergesort.py::test_mergesort[input_data11-expected11]",
+    "python_testcases/test_mergesort.py::test_mergesort[input_data12-expected12]"
+   ]
+  },
+  "minimum_spanning_tree": {
+   "visible": [
+    "python_testcases/test_minimum_spanning_tree.py::test1",
+    "python_testcases/test_minimum_spanning_tree.py::test3"
+   ],
+   "hidden": [
+    "python_testcases/test_minimum_spanning_tree.py::test2"
+   ]
+  },
+  "next_palindrome": {
+   "visible": [
+    "python_testcases/test_next_palindrome.py::test_next_palindrome[input_data0-expected0]",
+    "python_testcases/test_next_palindrome.py::test_next_palindrome[input_data3-expected3]",
+    "python_testcases/test_next_palindrome.py::test_next_palindrome[input_data4-expected4]"
+   ],
+   "hidden": [
+    "python_testcases/test_next_palindrome.py::test_next_palindrome[input_data1-expected1]",
+    "python_testcases/test_next_palindrome.py::test_next_palindrome[input_data2-expected2]"
+   ]
+  },
+  "next_permutation": {
+   "visible": [
+    "python_testcases/test_next_permutation.py::test_next_permutation[input_data1-expected1]",
+    "python_testcases/test_next_permutation.py::test_next_permutation[input_data4-expected4]",
+    "python_testcases/test_next_permutation.py::test_next_permutation[input_data6-expected6]",
+    "python_testcases/test_next_permutation.py::test_next_permutation[input_data7-expected7]"
+   ],
+   "hidden": [
+    "python_testcases/test_next_permutation.py::test_next_permutation[input_data0-expected0]",
+    "python_testcases/test_next_permutation.py::test_next_permutation[input_data2-expected2]",
+    "python_testcases/test_next_permutation.py::test_next_permutation[input_data3-expected3]",
+    "python_testcases/test_next_permutation.py::test_next_permutation[input_data5-expected5]"
+   ]
+  },
+  "pascal": {
+   "visible": [
+    "python_testcases/test_pascal.py::test_pascal[input_data1-expected1]",
+    "python_testcases/test_pascal.py::test_pascal[input_data2-expected2]",
+    "python_testcases/test_pascal.py::test_pascal[input_data4-expected4]"
+   ],
+   "hidden": [
+    "python_testcases/test_pascal.py::test_pascal[input_data0-expected0]",
+    "python_testcases/test_pascal.py::test_pascal[input_data3-expected3]"
+   ]
+  },
+  "possible_change": {
+   "visible": [
+    "python_testcases/test_possible_change.py::test_possible_change[input_data0-0]",
+    "python_testcases/test_possible_change.py::test_possible_change[input_data2-121]",
+    "python_testcases/test_possible_change.py::test_possible_change[input_data3-18]",
+    "python_testcases/test_possible_change.py::test_possible_change[input_data5-568]",
+    "python_testcases/test_possible_change.py::test_possible_change[input_data9-20]"
+   ],
+   "hidden": [
+    "python_testcases/test_possible_change.py::test_possible_change[input_data1-4]",
+    "python_testcases/test_possible_change.py::test_possible_change[input_data4-16]",
+    "python_testcases/test_possible_change.py::test_possible_change[input_data6-786]",
+    "python_testcases/test_possible_change.py::test_possible_change[input_data7-817]",
+    "python_testcases/test_possible_change.py::test_possible_change[input_data8-981]"
+   ]
+  },
+  "powerset": {
+   "visible": [
+    "python_testcases/test_powerset.py::test_powerset[input_data0-expected0]",
+    "python_testcases/test_powerset.py::test_powerset[input_data1-expected1]",
+    "python_testcases/test_powerset.py::test_powerset[input_data4-expected4]"
+   ],
+   "hidden": [
+    "python_testcases/test_powerset.py::test_powerset[input_data2-expected2]",
+    "python_testcases/test_powerset.py::test_powerset[input_data3-expected3]"
+   ]
+  },
+  "quicksort": {
+   "visible": [
+    "python_testcases/test_quicksort.py::test_quicksort[input_data1-expected1]",
+    "python_testcases/test_quicksort.py::test_quicksort[input_data2-expected2]",
+    "python_testcases/test_quicksort.py::test_quicksort[input_data3-expected3]",
+    "python_testcases/test_quicksort.py::test_quicksort[input_data5-expected5]",
+    "python_testcases/test_quicksort.py::test_quicksort[input_data6-expected6]",
+    "python_testcases/test_quicksort.py::test_quicksort[input_data9-expected9]",
+    "python_testcases/test_quicksort.py::test_quicksort[input_data11-expected11]"
+   ],
+   "hidden": [
+    "python_testcases/test_quicksort.py::test_quicksort[input_data0-expected0]",
+    "python_testcases/test_quicksort.py::test_quicksort[input_data4-expected4]",
+    "python_testcases/test_quicksort.py::test_quicksort[input_data7-expected7]",
+    "python_testcases/test_quicksort.py::test_quicksort[input_data8-expected8]",
+    "python_testcases/test_quicksort.py::test_quicksort[input_data10-expected10]",
+    "python_testcases/test_quicksort.py::test_quicksort[input_data12-expected12]"
+   ]
+  },
+  "reverse_linked_list": {
+   "visible": [
+    "python_testcases/test_reverse_linked_list.py::test2",
+    "python_testcases/test_reverse_linked_list.py::test3"
+   ],
+   "hidden": [
+    "python_testcases/test_reverse_linked_list.py::test1"
+   ]
+  },
+  "rpn_eval": {
+   "visible": [
+    "python_testcases/test_rpn_eval.py::test_rpn_eval[input_data0-4.0]",
+    "python_testcases/test_rpn_eval.py::test_rpn_eval[input_data2-8.0]",
+    "python_testcases/test_rpn_eval.py::test_rpn_eval[input_data3-14.0]"
+   ],
+   "hidden": [
+    "python_testcases/test_rpn_eval.py::test_rpn_eval[input_data1-4.0]",
+    "python_testcases/test_rpn_eval.py::test_rpn_eval[input_data4-23.0]",
+    "python_testcases/test_rpn_eval.py::test_rpn_eval[input_data5-14.0]"
+   ]
+  },
+  "shortest_path_length": {
+   "visible": [
+    "python_testcases/test_shortest_path_length.py::test1",
+    "python_testcases/test_shortest_path_length.py::test2"
+   ],
+   "hidden": [
+    "python_testcases/test_shortest_path_length.py::test3",
+    "python_testcases/test_shortest_path_length.py::test4"
+   ]
+  },
+  "shortest_path_lengths": {
+   "visible": [
+    "python_testcases/test_shortest_path_lengths.py::test1",
+    "python_testcases/test_shortest_path_lengths.py::test4"
+   ],
+   "hidden": [
+    "python_testcases/test_shortest_path_lengths.py::test2",
+    "python_testcases/test_shortest_path_lengths.py::test3"
+   ]
+  },
+  "shortest_paths": {
+   "visible": [
+    "python_testcases/test_shortest_paths.py::test1",
+    "python_testcases/test_shortest_paths.py::test3"
+   ],
+   "hidden": [
+    "python_testcases/test_shortest_paths.py::test2"
+   ]
+  },
+  "shunting_yard": {
+   "visible": [
+    "python_testcases/test_shunting_yard.py::test_shunting_yard[input_data2-expected2]",
+    "python_testcases/test_shunting_yard.py::test_shunting_yard[input_data3-expected3]",
+    "python_testcases/test_shunting_yard.py::test_shunting_yard[input_data4-expected4]"
+   ],
+   "hidden": [
+    "python_testcases/test_shunting_yard.py::test_shunting_yard[input_data0-expected0]",
+    "python_testcases/test_shunting_yard.py::test_shunting_yard[input_data1-expected1]",
+    "python_testcases/test_shunting_yard.py::test_shunting_yard[input_data5-expected5]"
+   ]
+  },
+  "sieve": {
+   "visible": [
+    "python_testcases/test_sieve.py::test_sieve[input_data1-expected1]",
+    "python_testcases/test_sieve.py::test_sieve[input_data2-expected2]",
+    "python_testcases/test_sieve.py::test_sieve[input_data4-expected4]"
+   ],
+   "hidden": [
+    "python_testcases/test_sieve.py::test_sieve[input_data0-expected0]",
+    "python_testcases/test_sieve.py::test_sieve[input_data3-expected3]",
+    "python_testcases/test_sieve.py::test_sieve[input_data5-expected5]"
+   ]
+  },
+  "sqrt": {
+   "visible": [
+    "python_testcases/test_sqrt.py::test_sqrt[input_data0-1.4166666666666665]",
+    "python_testcases/test_sqrt.py::test_sqrt[input_data1-1.5]",
+    "python_testcases/test_sqrt.py::test_sqrt[input_data2-1.5]",
+    "python_testcases/test_sqrt.py::test_sqrt[input_data4-5.196164639727311]"
+   ],
+   "hidden": [
+    "python_testcases/test_sqrt.py::test_sqrt[input_data3-2]",
+    "python_testcases/test_sqrt.py::test_sqrt[input_data5-5.744627526262464]",
+    "python_testcases/test_sqrt.py::test_sqrt[input_data6-13.038404876679632]"
+   ]
+  },
+  "subsequences": {
+   "visible": [
+    "python_testcases/test_subsequences.py::test_subsequences[input_data1-expected1]",
+    "python_testcases/test_subsequences.py::test_subsequences[input_data2-expected2]",
+    "python_testcases/test_subsequences.py::test_subsequences[input_data3-expected3]",
+    "python_testcases/test_subsequences.py::test_subsequences[input_data5-expected5]",
+    "python_testcases/test_subsequences.py::test_subsequences[input_data10-expected10]",
+    "python_testcases/test_subsequences.py::test_subsequences[input_data11-expected11]"
+   ],
+   "hidden": [
+    "python_testcases/test_subsequences.py::test_subsequences[input_data0-expected0]",
+    "python_testcases/test_subsequences.py::test_subsequences[input_data4-expected4]",
+    "python_testcases/test_subsequences.py::test_subsequences[input_data6-expected6]",
+    "python_testcases/test_subsequences.py::test_subsequences[input_data7-expected7]",
+    "python_testcases/test_subsequences.py::test_subsequences[input_data8-expected8]",
+    "python_testcases/test_subsequences.py::test_subsequences[input_data9-expected9]"
+   ]
+  },
+  "to_base": {
+   "visible": [
+    "python_testcases/test_to_base.py::test_to_base[input_data3-1F]",
+    "python_testcases/test_to_base.py::test_to_base[input_data4-101001]",
+    "python_testcases/test_to_base.py::test_to_base[input_data5-134]",
+    "python_testcases/test_to_base.py::test_to_base[input_data7-2A]",
+    "python_testcases/test_to_base.py::test_to_base[input_data9-749]"
+   ],
+   "hidden": [
+    "python_testcases/test_to_base.py::test_to_base[input_data0-1771]",
+    "python_testcases/test_to_base.py::test_to_base[input_data1-111]",
+    "python_testcases/test_to_base.py::test_to_base[input_data2-G]",
+    "python_testcases/test_to_base.py::test_to_base[input_data6-14]",
+    "python_testcases/test_to_base.py::test_to_base[input_data8-E75]"
+   ]
+  },
+  "topological_ordering": {
+   "visible": [
+    "python_testcases/test_topological_ordering.py::test2",
+    "python_testcases/test_topological_ordering.py::test3"
+   ],
+   "hidden": [
+    "python_testcases/test_topological_ordering.py::test1"
+   ]
+  },
+  "wrap": {
+   "visible": [
+    "python_testcases/test_wrap.py::test_wrap[input_data2-expected2]",
+    "python_testcases/test_wrap.py::test_wrap[input_data3-expected3]",
+    "python_testcases/test_wrap.py::test_wrap[input_data4-expected4]"
+   ],
+   "hidden": [
+    "python_testcases/test_wrap.py::test_wrap[input_data0-expected0]",
+    "python_testcases/test_wrap.py::test_wrap[input_data1-expected1]"
+   ]
+  }
+ }
+}

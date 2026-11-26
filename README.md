@@ -20,11 +20,12 @@ make test     # 单元测试 + 离线 Docker 冒烟测试，不调用模型
 
 | 目录 | 内容 |
 |---|---|
-| `harness/` | 沙箱执行（`sandbox.py`）、benchmark 完整性校验、JSONL 运行日志、QuixBugs 运行器 |
+| `harness/` | 沙箱执行（`sandbox.py`）、benchmark 完整性校验、JSONL 运行日志、QuixBugs 运行器；阶段 1 的可见/隐藏划分（`split.py`）、变异体（`mutants.py`）、E1（`e1.py`、`e1_report.py`）、A2（`a2.py`） |
+| `oracles/` | L2 性质测试和差分测试，每题一个文件，规则见 [oracles/README.md](oracles/README.md) |
 | `verifier/` | Dafny verify / audit 运行器与冒烟样例 |
-| `agent/` | 被测 Agent（`claude --bare -p`）的调用封装 |
+| `agent/` | 被测 Agent（`claude --bare -p`）的调用封装和校准脚本 |
 | `docker/` | 三个沙箱镜像：Python 测试、Dafny、被测 Agent |
-| `benchmarks/` | 只读的 benchmark（git submodule），版本固定在 `pins.json` |
+| `benchmarks/` | 只读的 benchmark（git submodule），版本固定在 `pins.json`；`derived/` 放冻结的划分和参考实现问题清单，`track_a_mutants/` 放变异体池和 A2 |
 | `results/` | 每次运行一个 JSONL 日志 + CSV 汇总（`raw/` 不进 git） |
 | `tests/` | 本项目自己的测试 |
 

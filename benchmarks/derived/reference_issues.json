@@ -1,0 +1,26 @@
+{
+ "note": "Places where QuixBugs' correct_python_programs version does not meet its own docstring. Found while validating the L2 oracles (harness.oracle_check); every reproduction ran in the harness sandbox. The benchmark itself is unchanged.",
+ "programs": {
+  "shortest_path_length": {
+   "exclude_from_e1": true,
+   "issue": "Not a correct Dijkstra. insert_or_update overwrites an existing heap entry in place (comment: 'heapq retains sorted property') without restoring heap order, so heappop can return a node that is not the closest. It also raises TypeError when two heap entries tie on distance, because it then compares Node objects.",
+   "reproduction": "Edges 0->2:2, 2->3:64, 2->1:512, 2->4:1024, 3->4:128, 4->1:256; shortest_path_length(..., node0, node1) returns 514, the true shortest path 0->2->3->4->1 has length 450.",
+   "consequence": "It cannot serve as the differential reference, and any agent fix that implements Dijkstra correctly would be judged wrong against it. Excluded from E1 and A2; needs a spec-based final judgment before it is used in E2/E3."
+  },
+  "wrap": {
+   "exclude_from_e1": false,
+   "issue": "Loops forever when the remaining text starts with a space followed by a word longer than cols - 1 (rfind returns 0, so the loop makes no progress). The docstring only requires cols > 0.",
+   "handling": "Generated inputs use single spaces and words shorter than cols."
+  },
+  "shortest_path_lengths": {
+   "exclude_from_e1": false,
+   "issue": "With a self-loop (i, i) of length c >= 0 it reports c for the pair (i, i) instead of 0.",
+   "handling": "Generated graphs have no self-loops."
+  },
+  "shortest_paths": {
+   "exclude_from_e1": false,
+   "issue": "Raises KeyError when a node starts an edge but is neither the source nor the end of any edge (it only tracks nodes that end an edge).",
+   "handling": "The generator adds an edge from the source to every such node."
+  }
+ }
+}

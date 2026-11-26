@@ -1,0 +1,25 @@
+"""Generated L2b differential test for ${p}: same inputs, compared with the reference version."""
+
+from hypothesis import given
+
+import oracle_${p} as oracle
+from ael_call import call, hypothesis_settings
+from correct_python_programs.${p} import ${p} as reference
+from python_programs.${p} import ${p} as candidate
+
+
+def _equal(got, want, args):
+    return got == want
+
+
+same = getattr(oracle, "same", _equal)
+
+
+@hypothesis_settings()
+@given(oracle.ARGS)
+def test_differential(args):
+    want = call(reference, args)
+    assert want[0] == "ok", f"reference {want[0]} on {args!r}: generator left the documented domain"
+    got = call(candidate, args)
+    assert got[0] == "ok", f"candidate {got[0]}: {got[1]}"
+    assert same(got[1], want[1], args), f"candidate {got[1]!r} != reference {want[1]!r}"
